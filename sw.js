@@ -1,4 +1,4 @@
-const CACHE = 'elektrocalc-pwa-v1';
+const CACHE = 'elektrocalc-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
