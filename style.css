@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;600;700;800&display=swap');:root{--bg:#080d17;--panel:#111a2a;--line:#293951;--txt:#edf4ff;--muted:#91a1b9;--cyan:#49d7e8;--green:#63e6a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#17304b,transparent 38%),var(--bg);color:var(--txt);font-family:Manrope,Arial}header{position:sticky;top:0;background:#0b1220ee;border-bottom:1px solid var(--line);padding:18px max(18px,calc((100vw - 800px)/2));display:flex;gap:12px;align-items:center}header b{font-size:15px;letter-spacing:1px}header b span,h1 em{color:var(--cyan)}header small{font-size:9px;color:var(--muted)}header i{margin-left:auto;color:var(--green);font:10px 'DM Mono'}main{max-width:800px;margin:auto;padding:28px 16px}.eyebrow,small{color:var(--cyan);font:10px 'DM Mono';letter-spacing:1px}h1{font-size:clamp(34px,7vw,54px);line-height:1.05;letter-spacing:-2px;margin:12px 0}h1 em{font-style:normal}.muted{color:var(--muted);line-height:1.6}section{background:linear-gradient(145deg,#121d2e,#0f1827);border:1px solid var(--line);border-radius:15px;padding:20px;margin:15px 0}h2{font-size:16px;margin:0 0 16px}input,select{width:100%;padding:13px;margin:5px 0;background:#0b1422;color:var(--txt);border:1px solid #30415b;border-radius:8px;font:inherit}.equation,.answer{margin-top:14px;padding:18px;border:1px solid #2c5369;border-radius:11px;background:#142c40}.equation strong{display:block;font:25px 'DM Mono';margin:10px 0}.equation p{color:var(--muted);font-size:12px;margin:0}.targets{display:flex;gap:8px;flex-wrap:wrap}.target{flex:1;min-width:90px;padding:12px;background:#0b1422;color:var(--txt);border:1px solid #30415b;border-radius:9px}.target.active{border-color:var(--cyan);background:#12384a}.target b{display:block;font:20px 'DM Mono'}.target small{font-size:10px}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin:8px 0}.field input{margin:0}.field small{display:block;margin-top:4px}button#go{width:100%;padding:15px;margin-top:16px;border:0;border-radius:9px;background:linear-gradient(100deg,#16a9bf,#367cff);color:white;font-weight:800;font-size:15px}#error{color:#ff8790;font-size:12px}.answer{background:#102b29;border-color:#27624e;color:var(--green);font:25px 'DM Mono'}ol{color:#c5d2e3;line-height:1.8;font-size:13px}footer{padding:22px 2px;color:#71829b;font:10px 'DM Mono'}@media(max-width:500px){header{flex-wrap:wrap}header i{margin-left:auto}section{padding:16px}}
+\n.secondary{margin-top:14px;background:transparent;border:1px solid #334155;color:#dbeafe;width:100%;padding:13px 16px;border-radius:12px;font-weight:650;cursor:pointer}
+.secondary:hover{border-color:#38bdf8;background:#0f2034}
+.detail-steps{margin-top:16px;padding:16px 16px 16px 38px;border:1px solid #26384e;border-radius:12px;background:#0b1727;color:#cbd5e1}
+.detail-steps li{padding:5px 0;line-height:1.55}
+
+
+/* Ausklappbarer Rechenweg + alternative Einheitenanzeige */
+#detailToggle {
+  display:block; width:100%; margin-top:16px; padding:14px 18px;
+  border:1px solid #2f7187; border-radius:11px;
+  background:linear-gradient(110deg,#102d40,#142b48);
+  color:#dffaff; font:700 13px Manrope,Arial,sans-serif; cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+#detailToggle:hover { border-color:var(--cyan); background:linear-gradient(110deg,#154258,#1a3b61); transform:translateY(-1px); }
+#detailToggle:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+#detailedSteps { margin-top:12px; padding:18px 22px 18px 42px; border:1px solid #2c5369; border-radius:12px; background:#0b1727; color:#d4e2f2; line-height:1.8; }
+#detailedSteps>li { padding:7px 0; }
+#detailedSteps ul { margin-top:7px; color:var(--muted); }
+#detailedSteps strong { color:#7de8f2; }
+.answer { line-height:1.6; overflow-wrap:anywhere; }
+
+.info-panel,.history-list{margin-top:12px;padding:15px;border:1px solid #2c5369;border-radius:12px;background:#0b1727;color:#d4e2f2;font-size:13px;line-height:1.65}
+.info-panel h3{margin:0 0 8px;color:#7de8f2;font-size:15px}
+.info-panel ul{padding-left:22px}
+.info-panel p{margin:8px 0}
+.warning{color:#f6c875;font-size:12px;line-height:1.5}
+.history-list{display:grid;gap:8px}
+.history-item{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid #2c4059;border-radius:9px;background:#101e30;color:#e5efff;cursor:pointer}
+.history-item:hover{border-color:var(--cyan)}
+.history-item span{font-family:'DM Mono',monospace;color:var(--green);font-size:12px}
+.history-item small{color:var(--muted);font-size:10px}
+
+/* Einheitliches, hochwertiges Design für Lexikon- und Verlaufsaktionen */
+#lexiconToggle, #clearHistory {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-height:48px;
+  margin-top:14px;
+  padding:13px 18px;
+  border:1px solid #31546c;
+  border-radius:11px;
+  color:#e7f8ff;
+  background:linear-gradient(115deg,#142c40,#17243b);
+  font:700 13px Manrope,Arial,sans-serif;
+  letter-spacing:.15px;
+  cursor:pointer;
+  box-shadow:0 5px 16px #02081755,inset 0 1px #ffffff0a;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+#lexiconToggle::before { content:"ⓘ"; color:var(--cyan); font-size:17px; line-height:1; }
+#clearHistory::before { content:"⌫"; color:#ff9b9b; font-size:18px; line-height:1; }
+#lexiconToggle:hover, #clearHistory:hover {
+  transform:translateY(-2px);
+  border-color:var(--cyan);
+  background:linear-gradient(115deg,#174157,#1b3453);
+  box-shadow:0 8px 20px #02081788,0 0 0 1px #49d7e822;
+}
+#clearHistory:hover { border-color:#e87979; background:linear-gradient(115deg,#3b202b,#30233a); }
+#lexiconToggle:active, #clearHistory:active { transform:translateY(0); }
+#lexiconToggle:focus-visible, #clearHistory:focus-visible {
+  outline:2px solid var(--cyan); outline-offset:3px;
+}
+#historySection { overflow:hidden; }
+#historySection #clearHistory { margin-top:12px; }
+#lexiconToggle[aria-expanded="true"] { border-color:var(--cyan); background:linear-gradient(115deg,#123b4c,#182e4a); }
+
+.field small { line-height:1.45; }

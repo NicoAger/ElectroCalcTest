@@ -1,0 +1,13 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ElektroCalc"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>ElektroCalc Pro</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
+<header><b>⚡ ELEKTRO<span>CALC</span></b><small>FORMELRECHNER · BETRIEBSTECHNIK</small><i>BETA 0.1</i></header><main><p class="eyebrow">DEIN TECHNISCHER BEGLEITER</p><h1>Rechnen. Verstehen.<br><em>Durchblicken.</em></h1><p class="muted">Formel auswählen, gesuchte Größe festlegen und den Rechenweg nachvollziehen.</p>
+<section><h2>01 · Formel auswählen</h2><input id="search" placeholder="Formel suchen …"><select id="category"></select><select id="formula"></select><div class="equation"><small>FORMEL</small><strong id="eq"></strong><p id="name"></p></div><button id="lexiconToggle" class="secondary" type="button" aria-expanded="false">Formel erklären</button><div id="lexicon" class="info-panel" hidden></div></section>
+<section><h2>02 · Was möchtest du berechnen?</h2><div id="targets" class="targets"></div></section>
+<section><h2>03 · Werte eingeben</h2><div id="inputs" class="inputs"></div><button id="go">Berechnen</button><p id="error"></p><p id="warnings" class="warning" aria-live="polite"></p></section>
+<section id="result" hidden><h2>04 · Ergebnis & Rechenweg</h2><div class="answer" id="answer"></div><ol id="steps"></ol><button id="detailToggle" class="secondary" type="button" hidden aria-expanded="false">Ausführlichen Rechenweg anzeigen</button><ol id="detailedSteps" class="detail-steps" hidden></ol></section><section id="historySection"><h2>05 · Letzte Berechnungen</h2><div id="history" class="history-list"></div><button id="clearHistory" class="secondary" type="button">Verlauf löschen</button></section><footer>ELEKTROCALC BETA · Weitere Formeln werden ergänzt.</footer></main><script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service Worker:", err));
+  });
+}
+</script></body></html>
